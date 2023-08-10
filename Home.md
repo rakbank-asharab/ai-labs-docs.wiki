@@ -1,4 +1,4 @@
-# AI Knowledge Base Project Documentation
+# AI Knowledge Base
 
 ## Table of Contents
 
@@ -12,53 +12,87 @@
 
 ## 1. Introduction
 
-The AI Knowledge Base project is a comprehensive solution aimed at harnessing the power of artificial intelligence to create a robust knowledge base system. This system is designed to provide developers, solution architects, and support teams with a centralized repository of information, enabling efficient information retrieval, analysis, and decision-making.
+The AI Knowledge Base project is a solution aimed at harnessing the power of artificial intelligence to create a robust knowledge base system for internal users. This system is designed to provide a platform for train various internal documentation which is used to serve the staff of various departments to enquire in a conversation manner.
+
+## 2. Features
+
+The AI Knowledge Base project is architected as a multi-tiered solution comprising following key features:
+
+- **Training**: This module is responsible for collecting documentation, converting to text content using OCR technology and the resultant data is used for indexing and training. The document formats currently supported are text and PDF formats.
+
+- **Conversation**: End users can query in a conversation manner about various aspect related to their work, various domains, details about regulations, legal clauses, productivity tips, general information, etc. With the power and creativity of Generative AI, the information can be summarised, elaborated or formulated to any forms the user wants. Also, the relevent citation links are provided to the end users who wish to have a formal reference the information they sought.
+
+- **User Management & Access Control**: End users can query in a conversation manner about various aspect related to their work, various domains, details about regulations, legal clauses, productivity tips, general information, etc. With the power and creativity of Generative AI, the information can be summarised, elaborated or formulated to any forms the user wants.  
+
+- **Single Sign On**: This module is responsible for collecting documentation, converting to text content using OCR technology and the resultant data is used for indexing and training. The document formats currently supported are text and PDF formats.
+
 
 ## 2. Solution Design
 
-The AI Knowledge Base project is architected as a multi-tiered solution comprising several key components:
+The AI Knowledge Base project is a completely hosted on Azure Cloud, which comprises of the the following components:
 
-- **Data Ingestion and Storage**: This component is responsible for collecting and storing diverse data types, including text documents, images, and multimedia content. It utilizes scalable and reliable storage solutions to ensure efficient data management.
+<img width="1183" alt="Screenshot 2023-08-09 at 10 22 36 PM" src="https://github.com/rakbank-asharab/ai-labs-docs/assets/141010798/ee4dad4b-85b2-4389-9b52-08516cf70019">
 
-- **Data Preprocessing**: Incoming data is preprocessed to clean, normalize, and enrich it. Text data may undergo tokenization, stemming, and sentiment analysis. Images are processed using techniques such as feature extraction and dimension reduction.
+The below are the internally developed modules that are hosted on Azure App Services.
 
-- **Natural Language Processing (NLP)**: NLP techniques are applied to textual data for tasks such as text classification, named entity recognition, and sentiment analysis. This enables efficient categorization and tagging of knowledge base entries.
+- **React App**: Provides rich responsive web user interface to end users of various roles including training, conversation, user management and cost control
 
-- **Machine Learning Models**: Machine learning models, such as recommendation systems and topic modeling algorithms, are employed to enhance content discoverability and relevance.
+- **User Central Microservice**: Manages user authentication, access control, and cost control
 
-- **Search and Retrieval**: A robust search engine is integrated to enable users to query the knowledge base effectively. Advanced search features, including semantic search, faceted search, and fuzzy matching, enhance user experience.
+- **AI Orchestrator Microservice**: Responsible for handling training and conversation features.
 
-- **User Interfaces**: Intuitive web and mobile interfaces are provided, allowing users to interact with the knowledge base, submit queries, and access relevant information seamlessly.
+This project also leverages the below solutions for various purposes:
+
+- **Azure Active Directory**: Azure Active Directory (Azure AD) is Microsoft's cloud-based identity and access management service that provides secure and centralized authentication and authorization for users. It serves as a foundation for managing user identities, enforcing security policies, and facilitating single sign-on experiences. The end users can seamlessly sign in to the application using SSO or using their network credentials.
+
+- **Azure Cosmos DB**: Azure Cosmos DB's MongoDB provides flexbile schema-less database model while leveraging the global distribution, scalability, and low-latency capabilities of Cosmos DB. This Cosmos DB's MongoDB provides features like automatic indexing, built-in multi-region replication, and comprehensive monitoring and management tools.
+
+- **Microsoft Form Recognizer**: It is a cognitive service that uses machine learning to extract key information from forms and documents, such as compliance documents, legal agreements & contracts, OPs, etc. The outcome of the form recognizer is stored in Azure Congnitive Search Storage for indexing and searching.
+
+- **Microsoft Blob Storage**: is a scalable cloud storage service designed to store and manage unstructured data. The training documents are converted to chunks (pages) and stored on Blog storage, which is then used for citation to end users.
+
+- **Azure Cognitive Search**: uses AI-powered algorithms to index and search through large amounts of unstructured and structured data. The role of this module is provide query knowledge based on the training done. The end user prompts are queried across the large set of training data using Cognitive Search SDK. It returns top N search results which is further fed into OpenAI for response generation.
+
+- **OpenAI**: This is an Azure hosted service that provides Generate AI capabilities to the project. There are 2 purposes: First the user search query is fine tuned before sending to Cognitive Search services. This yields better search accuracy and relevant content retrieval. Second, the raw content from the Cognitive Search results are converted to creative and diverse responses before presenting to the end users.
 
 ## 3. Design Considerations
 
 When designing the AI Knowledge Base project, several critical considerations were taken into account:
 
+
 - **Scalability**: The solution is designed to handle increasing data volumes and user requests without compromising performance. Horizontal scaling strategies are employed to ensure responsiveness.
 
-- **Security**: Robust security mechanisms are implemented to protect sensitive data and ensure compliance with data protection regulations. Access controls, encryption, and secure authentication protocols are integral components.
+- **Modularity**: The various components in the design are broken down into maintainable and extendable modules. The backend modules follow Microservices Architecture which handles specific set of features, such as training, conversation, or user management
 
-- **Interoperability**: The solution supports integration with existing systems and tools, allowing seamless data exchange and collaboration across different platforms.
+- **Data Residency and Compliance**: The solution ensure that data at all levels remains within the UAE region and complies with local regulations.
 
-- **Customization**: Extensibility and customization options are provided, enabling organizations to tailor the knowledge base to their specific needs and branding.
+- **Security**: Robust security mechanisms are implemented to protect API endpoints, enforce RBAC, cost control and data encryption.
+
+- **Performance**: The solution supports integration with existing systems and tools, allowing seamless data exchange and collaboration across different platforms.
+
+- **User Experience**: The front end module is designed to have an intuitive UI with seamless SSO login and easy to use chat and administrative interfaces.
 
 ## 4. Technology Stack
 
 The AI Knowledge Base project utilizes a diverse technology stack to achieve its objectives:
 
 - **Programming Languages**: Python, JavaScript
-- **Frameworks**: Flask, React
-- **Databases**: MongoDB, Elasticsearch
-- **Machine Learning Libraries**: scikit-learn, TensorFlow
-- **NLP Libraries**: NLTK, spaCy
-- **Image Processing Libraries**: OpenCV
-- **Web Technologies**: REST APIs, GraphQL
+- **Frameworks**: FastAPI, React
+- **Database**: MongoDB
+- **Azure Libraries**: azure-identity, azure-search-documents, azure-ai-formrecognizer, azure-storage-blob
+- **Other Python Libraries**: pypdf, python-dotenv
+- **Web Technologies**: REST APIs
+- **CI/CD**: Github Actions
+- **Monitoring & Observability**: TODO
 
 ## 5. Low-Level Design
 
-The low-level design of the AI Knowledge Base project involves the following components:
+
+The section covers the low-level design of the AI Knowledge Base project involves the following components:
 
 - **Data Flow Diagram**: Illustrates the flow of data from ingestion to storage, preprocessing, analysis, and presentation layers.
+
+<img width="966" alt="Screenshot 2023-08-10 at 5 50 32 AM" src="https://github.com/rakbank-asharab/ai-labs-docs/assets/141010798/75414de4-eaf9-44ae-96db-26ceb2ffc07e">
 
 - **Database Schema**: Defines the structure of the databases, including tables, collections, and relationships.
 
@@ -71,6 +105,7 @@ The low-level design of the AI Knowledge Base project involves the following com
 ### Data Ingestion API
 
 ```python
+
 POST /api/ingest
 {
     "document_type": "article",
