@@ -90,9 +90,11 @@ The AI Knowledge Base project utilizes a diverse technology stack to achieve its
 
 The section covers the low-level design of the AI Knowledge Base project involves the following components:
 
-- **Data Flow Diagram**: Illustrates the flow of data from ingestion to storage, preprocessing, analysis, and presentation layers.
+- **Data Flow Diagram**: Illustrates the flow of data from training to conversation, security and token management.
 
-<img width="966" alt="Screenshot 2023-08-10 at 5 50 32 AM" src="https://github.com/rakbank-asharab/ai-labs-docs/assets/141010798/75414de4-eaf9-44ae-96db-26ceb2ffc07e">
+<img width="944" alt="Screenshot 2023-08-10 at 6 25 03 AM" src="https://github.com/rakbank-asharab/ai-labs-docs/assets/141010798/976c22ca-267b-4440-b07c-918fe56fce6e">
+
+<img width="1013" alt="Screenshot 2023-08-10 at 6 22 50 AM" src="https://github.com/rakbank-asharab/ai-labs-docs/assets/141010798/19be3880-32b1-469f-925a-162849eb9979">
 
 - **Database Schema**: Defines the structure of the databases, including tables, collections, and relationships.
 
