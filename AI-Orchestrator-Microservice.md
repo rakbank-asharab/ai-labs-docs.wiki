@@ -70,8 +70,15 @@ To set up a development environment for the AI Orchestrator Microservice, follow
    ```bash
    uvicorn main:app --reload
    ```
+## 7. Language Models Used
 
-## 6. Contributors
+* text-davinci-003 - Query fine tunining
+* GPT 3.5 Turbo - Chat completion and response generation
+
+`TODO > Add more details about the ChatGPT parameters`
+
+
+## 7. Contributors
 
 * Thasnee Iqbal
 * Sharabdheen Aboobacker
