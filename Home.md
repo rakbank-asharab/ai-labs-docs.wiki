@@ -95,9 +95,16 @@ The section covers the low-level design of the AI Knowledge Base project involve
 <img width="944" alt="Screenshot 2023-08-10 at 6 25 03 AM" src="https://github.com/rakbank-asharab/ai-labs-docs/assets/141010798/7ce7a107-7e89-4c05-8daa-913bb97c2020">
 <img width="1013" alt="Screenshot 2023-08-10 at 6 22 50 AM" src="https://github.com/rakbank-asharab/ai-labs-docs/assets/141010798/ab90bb04-1705-4116-beab-f926cbecb055">
 
-- **Database Schema**: Defines the structure of the databases, including tables, collections, and relationships.
+- **Database Schema**: The collections are spanned across 2 databases - _usercentraldb_ and _aiorchestratordb_. _botconfig_ holds the configurations for various bots where the _userprofile_ holds the information related the end user 
 
-- **API Definitions**: Describes the endpoints, request/response formats, and authentication mechanisms of the REST APIs.
+<img width="1036" alt="Screenshot 2023-08-10 at 7 25 02 AM" src="https://github.com/rakbank-asharab/ai-labs-docs/assets/141010798/f20ec64b-36dd-4531-88ad-4b3fdab5731d">
+
+- **API Definitions**: We are following Code First approach where API contracts are generated initially. FastAPI provides out-of-the-box support for document generation. Following are the Swagger endpoints: 
+
+[AI Orchestrator API Specifications](http://localhost:8001/docs)
+
+[User-Central API Specifications](http://localhost:8000/docs)
+
 
 - **Component Interaction**: Details how different components interact and communicate within the system architecture.
 
