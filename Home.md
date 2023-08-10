@@ -113,7 +113,7 @@ The section covers the low-level design of the AI Knowledge Base project involve
 <img width="1437" alt="Screenshot 2023-08-10 at 7 36 46 AM" src="https://github.com/rakbank-asharab/ai-labs-docs/assets/141010798/f35189db-c16d-4c6e-a2db-5faef2e1894e">
 
 
-- **Inter Service Communication**: We are using both orchestration and choreography approaches for different users. For fetching user roles and token usage, an orchestrated REST call is initiated by AI-Orchestrator MS to User-Central MS. For updating the prompt and completion tokens after chat completion, an event is being sent to User-Central MS to update the token balance. 
+- **Inter Service Communication**: We are using both orchestration and choreography approaches for different use cases. For fetching user roles and token usage, an orchestrated REST call is initiated by AI-Orchestrator MS to User-Central MS. For updating the prompt and completion tokens after chat completion, an event is being sent to User-Central MS to update the token balance. 
 
 * TODO > explore on the queuing solutions available in Azure
 * TODO > Update diagrams
