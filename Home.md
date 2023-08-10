@@ -92,9 +92,8 @@ The section covers the low-level design of the AI Knowledge Base project involve
 
 - **Data Flow Diagram**: Illustrates the flow of data from training to conversation, security and token management.
 
-<img width="944" alt="Screenshot 2023-08-10 at 6 25 03 AM" src="https://github.com/rakbank-asharab/ai-labs-docs/assets/141010798/976c22ca-267b-4440-b07c-918fe56fce6e">
-
-<img width="1013" alt="Screenshot 2023-08-10 at 6 22 50 AM" src="https://github.com/rakbank-asharab/ai-labs-docs/assets/141010798/19be3880-32b1-469f-925a-162849eb9979">
+<img width="944" alt="Screenshot 2023-08-10 at 6 25 03 AM" src="https://github.com/rakbank-asharab/ai-labs-docs/assets/141010798/7ce7a107-7e89-4c05-8daa-913bb97c2020">
+<img width="1013" alt="Screenshot 2023-08-10 at 6 22 50 AM" src="https://github.com/rakbank-asharab/ai-labs-docs/assets/141010798/ab90bb04-1705-4116-beab-f926cbecb055">
 
 - **Database Schema**: Defines the structure of the databases, including tables, collections, and relationships.
 
