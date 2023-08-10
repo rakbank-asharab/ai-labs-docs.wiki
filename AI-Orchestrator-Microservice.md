@@ -39,9 +39,15 @@ The microservice employs a NoSQL database to manage bot configuration, conversat
 2. `userchathistories`: Manages conversation history with fields such as user ID, messages, timestamps, and contextual data.
 3. `trainingdata`: Contains training datasets, associated metadata, and model versions.
 
+<img width="1036" alt="Screenshot 2023-08-10 at 7 25 02 AM" src="https://github.com/rakbank-asharab/ai-labs-docs/assets/141010798/725fbe15-9e11-4dfa-9151-4a8f7d91c77b">
+
+
 ## 4. API Swagger Specifications
 
 We are following Code First approach where API contracts are generated initially. FastAPI provides out-of-the-box support for document generation. Following are the Swagger endpoints
+
+<img width="1434" alt="Screenshot 2023-08-10 at 7 34 18 AM" src="https://github.com/rakbank-asharab/ai-labs-docs/assets/141010798/2df975f7-3d0d-45fb-9ca7-8972695fdb9a">
+
 
 ## 5. Workspace Setup
 
@@ -57,7 +63,7 @@ To set up a development environment for the AI Orchestrator Microservice, follow
 
 3. **Database Configuration**: Configure the MongoDB connection settings in the `config.yaml` file.
 
-4. **Environment Variables**: Set the necessary environment variables for the microservice, such as API keys and database credentials by adding .env file. The sample values for dev available in network shared folder 2023/AI-labs.
+4. **Environment Variables**: Set the necessary environment variables for the microservice, such as API keys and database credentials by adding `.env` file. The sample values for dev available in network shared folder 2023/AI-labs.
 
 5. **Start the Microservice**: Launch the microservice using FastAPI's development server:
 
@@ -65,7 +71,7 @@ To set up a development environment for the AI Orchestrator Microservice, follow
    uvicorn main:app --reload
    ```
 
-## 5. Contributors
+## 6. Contributors
 
 * Thasnee Iqbal
 * Sharabdheen Aboobacker
