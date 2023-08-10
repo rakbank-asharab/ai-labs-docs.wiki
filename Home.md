@@ -3,12 +3,12 @@
 ## Table of Contents
 
 1. Introduction
-2. Solution Design
-3. Design Considerations
-4. Technology Stack
-5. Low-Level Design
-6. Sample Snippets
-7. Conclusion
+2. Features
+3. Solution Design
+4. Design Considerations
+5. Technology Stack
+6. Low-Level Design
+7. Contributors
 
 ## 1. Introduction
 
@@ -27,7 +27,7 @@ The AI Knowledge Base project is architected as a multi-tiered solution comprisi
 - **Single Sign On**: This module is responsible for collecting documentation, converting to text content using OCR technology and the resultant data is used for indexing and training. The document formats currently supported are text and PDF formats.
 
 
-## 2. Solution Design
+## 3. Solution Design
 
 The AI Knowledge Base project is a completely hosted on Azure Cloud, which comprises of the the following components:
 
@@ -55,7 +55,7 @@ This project also leverages the below solutions for various purposes:
 
 - **OpenAI**: This is an Azure hosted service that provides Generate AI capabilities to the project. There are 2 purposes: First the user search query is fine tuned before sending to Cognitive Search services. This yields better search accuracy and relevant content retrieval. Second, the raw content from the Cognitive Search results are converted to creative and diverse responses before presenting to the end users.
 
-## 3. Design Considerations
+## 4. Design Considerations
 
 When designing the AI Knowledge Base project, several critical considerations were taken into account:
 
@@ -72,7 +72,7 @@ When designing the AI Knowledge Base project, several critical considerations we
 
 - **User Experience**: The front end module is designed to have an intuitive UI with seamless SSO login and easy to use chat and administrative interfaces.
 
-## 4. Technology Stack
+## 5. Technology Stack
 
 The AI Knowledge Base project utilizes a diverse technology stack to achieve its objectives:
 
@@ -85,7 +85,7 @@ The AI Knowledge Base project utilizes a diverse technology stack to achieve its
 - **CI/CD**: Github Actions
 - **Monitoring & Observability**: TODO
 
-## 5. Low-Level Design
+## 6. Low-Level Design
 
 
 The section covers the low-level design of the AI Knowledge Base project involves the following components:
@@ -101,40 +101,24 @@ The section covers the low-level design of the AI Knowledge Base project involve
 
 - **API Definitions**: We are following Code First approach where API contracts are generated initially. FastAPI provides out-of-the-box support for document generation. Following are the Swagger endpoints: 
 
-[AI Orchestrator API Specifications](http://localhost:8001/docs)
 
-[User-Central API Specifications](http://localhost:8000/docs)
+> [AI Orchestrator API Specifications](http://localhost:8001/docs)
+
+<img width="1434" alt="Screenshot 2023-08-10 at 7 34 18 AM" src="https://github.com/rakbank-asharab/ai-labs-docs/assets/141010798/63fd98fa-5bbb-48e4-8365-bbb5fbe68e20">
 
 
-- **Component Interaction**: Details how different components interact and communicate within the system architecture.
 
-## 6. Sample Snippets
+> [User-Central API Specifications](http://localhost:8000/docs)
 
-### Data Ingestion API
+<img width="1437" alt="Screenshot 2023-08-10 at 7 36 46 AM" src="https://github.com/rakbank-asharab/ai-labs-docs/assets/141010798/f35189db-c16d-4c6e-a2db-5faef2e1894e">
 
-```python
 
-POST /api/ingest
-{
-    "document_type": "article",
-    "title": "Introduction to AI Knowledge Base",
-    "content": "This article provides an overview of the AI Knowledge Base project..."
-    // Other metadata
-}
-```
+- **Inter Service Communication**: We are using both orchestration and choreography approaches for different users. For fetching user roles and token usage, an orchestrated REST call is initiated by AI-Orchestrator MS to User-Central MS. For updating the prompt and completion tokens after chat completion, an event is being sent to User-Central MS to update the token balance. 
 
-### Text Classification Model
+TODO > explore on the queuing solutions available in Azure
+TODO > Update diagrams
 
-```python
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.naive_bayes import MultinomialNB
 
-vectorizer = TfidfVectorizer()
-X = vectorizer.fit_transform(training_data)
-classifier = MultinomialNB()
-classifier.fit(X, labels)
-```
+## 7. Contributors
 
-## 7. Conclusion
-
-The AI Knowledge Base project is a sophisticated solution designed to empower developers, solution architects, and support teams with advanced AI-driven capabilities for knowledge management. By harnessing the power of natural language processing and machine learning, the project offers a scalable, secure, and customizable platform for efficient information retrieval and analysis. Its thoughtful design considerations and technology stack ensure a robust foundation for organizations seeking to build an intelligent knowledge base system.
+* Sharafudeen Aboobacker
